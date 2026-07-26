@@ -1,0 +1,19 @@
+{
+  "name": "virtual-fab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based semiconductor process simulator: mask layout, process-step engine (oxidation, implant, diffusion), device extraction, and a factory-floor dispatch view.",
+  "dependencies": {
+    "partysocket": "^1.3.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "next": "^15",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/react": "^19",
+    "@types/node": "^20",
+    "@types/three": "^0.182.0"
+  }
+}
