@@ -17,9 +17,15 @@ they share no code.
   agnostic.
 - `components/fab/FabTool.tsx`, `MaskEditor.tsx`, `StepEditor.tsx`,
   `DevicePanel.tsx`, `Charts.tsx`, `Chip3D.tsx` — the React UI.
-- `components/fab/collab.ts` — optional real-time collaboration via
-  [PartyKit](https://www.partykit.io/); needs a running PartyKit server to do
-  anything (`NEXT_PUBLIC_PARTYKIT_HOST`, defaults to `localhost:1999`).
+- `components/fab/collab.ts` — the client half of real-time collaboration via
+  [PartyKit](https://www.partykit.io/) (`NEXT_PUBLIC_PARTYKIT_HOST`, defaults
+  to `localhost:1999`). `party/fab.ts` is the server half — one PartyKit room
+  per session id, holding the authoritative design document (recipe + mask
+  layout) with a monotonically increasing revision, persisted to durable room
+  storage so a session survives everyone leaving and coming back days later.
+  Sync model is deliberately simple full-document last-write-wins (debounced
+  client-side) rather than operational transforms — the doc is a few tens of
+  KB and edits happen at human speed. Run it locally with `npm run party:dev`.
 - `lib/streetLod.ts` — a small frame-rate governor for when this page is
   embedded as an iframe on ramandu.com's "THE STREET"; transparently falls
   back to native `requestAnimationFrame` everywhere else (including here).
